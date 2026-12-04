@@ -1,0 +1,351 @@
+Q1. User Profile
+
+Create a user with:
+- Name: string
+- Age: number
+- IsAdmin: boolean
+- Email: string or undefined
+Explicitly annotate every property.
+
+Q2. Type-safe Calculator
+
+Create a calculator that accepts:
+- Two numbers
+- Operation: add, subtract, multiply, divide
+Requirements:
+- Return a number.
+- Handle division by zero.
+- Restrict operations to valid values.
+
+Q3. Find the Largest Number
+
+Create a function that accepts an array of numbers and returns the largest number.
+
+Handle an empty array appropriately.
+
+Q4. Reverse a String
+
+Create a function that accepts a string and returns the reversed string.
+
+Q5. Count Occurrences
+
+Given an array:
+const fruits = [
+  "apple", "banana", "apple",
+  "orange", "banana", "apple"
+];
+
+
+Return an object containing the frequency of each fruit.
+
+Expected:
+{
+  apple: 3,
+  banana: 2,
+  orange: 1
+}
+
+
+Level 2: Arrays, objects and types
+Intermediate
+Q6. Product Inventory
+
+Create a Product interface with:
+- id
+- name
+- price
+- quantity
+Write functions to:
+- Calculate total inventory value.
+- Find products below a given price.
+- Find a product by ID.
+- Update a product's quantity.
+Q7. Student Result System
+
+Create a Student interface and StudentStatus enum.
+
+Write functions to:
+- Calculate average marks.
+- Determine pass/fail.
+- Find students who passed.
+- Find students by ID.
+- Calculate class average.
+Q8. Employee Management
+
+Create an Employee interface.
+
+Write functions to:
+- Calculate annual salary.
+- Filter employees by department.
+- Find the highest-paid employee.
+- Return employees who are active.
+Q9. Order Management
+
+Create an enum:
+enum OrderStatus {
+  Pending,
+  Shipped,
+  Delivered,
+  Cancelled
+}
+
+
+Create an Order interface with:
+- orderId
+- customerName
+- amount
+- status
+Write a function that returns different messages depending on order status.
+
+Q10. Shopping Cart
+
+Create a shopping cart using interfaces and arrays.
+
+Requirements:
+- Add product.
+- Remove product.
+- Update quantity.
+- Calculate subtotal.
+- Calculate total quantity.
+
+Level 3: Type system challenges
+Interview level
+Q11. User Permissions
+
+Create:
+type User = {
+  id: number;
+  name: string;
+};
+
+type Permissions = {
+  canEdit: boolean;
+  canDelete: boolean;
+};
+
+
+Combine them using intersection types.
+
+Create functions to check individual permissions.
+
+Q12. Notification System
+
+Create a union type:
+type NotificationType =
+  | "email"
+  | "sms"
+  | "push";
+
+
+Write a function that accepts a notification type and returns an appropriate message.
+
+Q13. API Response
+
+Create a generic-looking API response structure using a type alias:
+{
+  success: boolean;
+  data: unknown;
+  message: string;
+}
+
+
+Write a function that safely checks whether the data is a string before accessing string methods.
+
+Q14. Configuration Object
+
+Create an interface with:
+- appName: string
+- port: number
+- debug: boolean
+- databaseUrl: optional string
+Create two configuration objects with different properties.
+
+Q15. Readonly User
+
+Create an interface where:
+- id cannot be changed.
+- name can be changed.
+- email can optionally be provided.
+Try modifying each property and observe TypeScript's behaviour.
+
+Level 4: OOP coding challenges
+Important for backend development
+Q16. Bank Account
+
+Create a BankAccount class.
+
+Properties:
+- accountHolder
+- private balance
+Methods:
+- deposit()
+- withdraw()
+- getBalance()
+Requirements:
+- Don't allow negative deposits.
+- Don't allow withdrawal beyond available balance.
+- Balance should not be directly accessible outside the class.
+Q17. Employee Class
+
+Create an Employee class with:
+- public name
+- private salary
+- protected department
+Create a child class Manager.
+
+Explore which properties can be accessed from inside and outside the classes.
+
+Q18. Parameter Properties
+
+Create a User class using parameter properties.
+
+It should accept:
+- id
+- name
+- email
+Avoid separately declaring and assigning all three properties.
+
+Q19. Getters and Setters
+
+Create a Product class.
+
+Requirements:
+- Private price property.
+- Getter to retrieve price.
+- Setter to update price.
+- Price cannot be negative.
+Q20. Static Members
+
+Create a User class with:
+- Static totalUsers.
+- Instance name.
+- Constructor that increments totalUsers.
+- Static method to return total users.
+Create three users and check the result.
+
+Q21. Abstract Class
+
+Create an abstract class Payment.
+
+Requirements:
+- Abstract method processPayment().
+- Normal method paymentStatus().
+- Constructor to accept amount.
+Create two child classes:
+- UPIPayment
+- CardPayment
+Implement processPayment() differently in both.
+
+Section 3 – Tricky interview questions
+These are particularly useful because they test whether you understand TypeScript beyond syntax.
+
+Try predicting the result before running the code.
+
+Q22. Type inference
+let score = 100;
+
+score = 200;
+score = "excellent";
+
+
+Which assignments work and why?
+
+Q23. Any vs Unknown
+let value1: any = "hello";
+let value2: unknown = "hello";
+
+console.log(value1.toUpperCase());
+console.log(value2.toUpperCase());
+
+
+Which line produces a TypeScript error? Why?
+
+Q24. Union type
+let id: string | number = 101;
+
+id = "USER101";
+id = true;
+
+
+Which assignment is invalid?
+
+Q25. Optional property
+interface User {
+  name: string;
+  age?: number;
+}
+
+const user: User = {
+  name: "Radhika"
+};
+
+
+Why is this valid even though age is missing?
+
+Q26. Interface extension
+interface A {
+  name: string;
+}
+
+interface B extends A {
+  age: number;
+}
+
+const person: B = {
+  name: "Radhika",
+  age: 22
+};
+
+
+Which properties must the object contain?
+
+Q27. Intersection type
+type A = {
+  name: string;
+};
+
+type B = {
+  age: number;
+};
+
+type C = A & B;
+
+
+What properties must an object of type C contain?
+
+Q28. Constructor
+class User {
+  constructor(public name: string) {}
+}
+
+const user = new User("Radhika");
+
+
+What does public name do inside the constructor?
+
+Q29. Static member
+class Counter {
+  static count = 0;
+
+  constructor() {
+    Counter.count++;
+  }
+}
+
+const a = new Counter();
+const b = new Counter();
+
+console.log(Counter.count);
+
+
+What is the output and why?
+
+Q30. Abstract class
+abstract class Animal {
+  abstract makeSound(): void;
+}
+
+class Dog extends Animal {}
+
+
+Why does TypeScript complain?
