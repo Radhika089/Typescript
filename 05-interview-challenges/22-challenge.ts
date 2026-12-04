@@ -7,6 +7,6 @@ score = 200; // this will work
 score = "excellent"; // this will not
 
 // why?
-// TypeScript automatically infers the type from the initial value.
-// Since score is initialized with a number, TypeScript infers its type as number.
-// Therefore, assigning another number works, but assigning a string causes a type error.
+// TypeScript automatically takes the type from the first value.
+// Since score starts with a number, its type becomes number.
+// So we can assign another number, but not a string.

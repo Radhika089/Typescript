@@ -5,4 +5,5 @@ let id: string | number = 101;
 // id = true;
 
 // Which assignment is invalid?
-// id = true is invalid as we have already declare the type of either string or number
+// id = true is invalid because we have allowed only string or number.
+// We cannot assign a boolean value to it.
